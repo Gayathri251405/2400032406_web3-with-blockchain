@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thread Theory — Web 3.0 Concept</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #f1f5ed; background: #111914; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 21px 7%; border-bottom: 1px solid #344239; }
+    .brand { color: #e8f0df; font-weight: 800; letter-spacing: .13em; text-decoration: none; }
+    .era { color: #a8d878; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+    nav { display: flex; flex-wrap: wrap; gap: 17px; }
+    nav a { color: #c6d0c1; font-size: 12px; }
+    main { max-width: 1080px; margin: auto; padding: 62px 24px 75px; }
+    .intro { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+    h1 { margin: 12px 0 18px; font: 500 clamp(40px, 7vw, 76px)/.98 Georgia, serif; letter-spacing: -.04em; }
+    .copy { max-width: 620px; color: #b7c2b4; font-size: 15px; line-height: 1.8; }
+    .badge { display: inline-block; padding: 8px 11px; border: 1px solid #49623c; border-radius: 99px; color: #c9f197; font-size: 10px; letter-spacing: .08em; }
+    .membership { padding: 24px; border: 1px solid #405347; border-radius: 10px; background: #1b2820; }
+    .membership h2 { margin-top: 0; font: 500 25px Georgia, serif; }
+    .membership p { color: #b7c2b4; font-size: 13px; line-height: 1.7; }
+    .wallet-button { padding: 11px 15px; border: 0; border-radius: 4px; background: #b9e87c; color: #152014; font-weight: 700; cursor: pointer; }
+    .wallet-button:disabled { cursor: wait; opacity: .7; }
+    .wallet-status { margin: 13px 0 0 !important; color: #d3f1b2 !important; overflow-wrap: anywhere; }
+    .wallet-status.error { color: #ffb2a8 !important; }
+    .wallet-details { margin: 10px 0 0; color: #b7c2b4; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+    .vote-button { padding: 11px 15px; border: 0; border-radius: 4px; background: #b9e87c; color: #152014; font-weight: 700; cursor: pointer; }
+    .vote-button:disabled { background: #53634b; color: #fff; cursor: default; }
+    .products { margin-top: 76px; }
+    .products h2, .vote h2 { font: 500 34px Georgia, serif; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .product { overflow: hidden; border: 1px solid #344239; border-radius: 8px; background: #1a241d; }
+    .product img { display: block; width: 100%; height: 245px; object-fit: cover; }
+    .product div { padding: 14px; }
+    .product h3 { margin: 0 0 7px; font: 500 18px Georgia, serif; }
+    .product p { margin: 0; color: #b7c2b4; font-size: 12px; }
+    .vote { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; margin-top: 40px; padding: 25px; border: 1px solid #405347; border-radius: 10px; }
+    .vote h2 { margin: 0 0 8px; font-size: 26px; }
+    .vote p { margin: 0; color: #b7c2b4; font-size: 13px; line-height: 1.6; }
+    .vote-count { margin-top: 10px !important; color: #d3f1b2 !important; }
+    .history { margin-top: 40px; padding: 25px; border: 1px solid #405347; border-radius: 10px; background: #1b2820; }
+    .history h2 { margin: 0 0 8px; font: 500 26px Georgia, serif; }
+    .history-note { margin: 0 0 18px; color: #b7c2b4; font-size: 12px; line-height: 1.6; }
+    .history-table-wrap { overflow-x: auto; }
+    .history table { width: 100%; border-collapse: collapse; text-align: left; }
+    .history th, .history td { padding: 12px 10px; border-top: 1px solid #405347; font-size: 12px; }
+    .history th { color: #c9f197; font-weight: 700; }
+    .history td { color: #d4ddd0; }
+    .note { margin-top: 30px; padding: 15px; border-left: 3px solid #b9e87c; color: #c4cec0; background: #1b2820; font-size: 12px; line-height: 1.7; }
+    @media (max-width: 700px) { .intro { grid-template-columns: 1fr; gap: 25px; } .product-grid { grid-template-columns: 1fr; } .product img { height: 300px; } .vote { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">THREAD THEORY</a>
+    <span class="era">COMMUNITY FASHION CONCEPT · WEB 3.0</span>
+    <nav aria-label="Web era pages">
+      <a href="web1.html">Web 1.0</a><a href="web2.html">Web 2.0</a>
+      <a href="web3.html" aria-current="page">Web 3.0</a><a href="index.html">Compare all</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <span class="badge">OWN · PARTICIPATE · CREATE TOGETHER</span>
+        <h1>Wear what we make, together.</h1>
+        <p class="copy">Imagine a clothing label where its community helps shape a collection. A real Web 3.0 product might use decentralized tools for membership, digital ownership, or community decisions.</p>
+      </div>
+      <aside class="membership">
+        <h2>Connect your wallet</h2>
+        <p>Connect an injected browser wallet such as MetaMask to display your public account and current network. This demo does not request a signature or send a transaction.</p>
+        <button class="wallet-button" id="connect-wallet" type="button">Connect wallet</button>
+        <p class="wallet-status" id="wallet-status" role="status" aria-live="polite">Wallet not connected.</p>
+        <p class="wallet-details" id="wallet-details" hidden></p>
+      </aside>
+    </section>
+    <section class="products">
+      <h2>Designed for everyday</h2>
+      <div class="product-grid">
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Brown leather jacket">
+          <div><h3>Everyday leather jacket</h3><p>Recycled leather · $128</p></div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Blue denim jeans">
+          <div><h3>Relaxed straight jean</h3><p>Responsibly sourced denim · $84</p></div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="White cotton T-shirt">
+          <div><h3>Heavyweight cotton tee</h3><p>Organic cotton · $38</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="vote" aria-labelledby="vote-title">
+      <div>
+        <h2 id="vote-title">Local vote demo (not on-chain)</h2>
+        <p>This button only changes a temporary counter in this page. Recording a real vote requires a deployed smart contract and a transaction.</p>
+        <p class="vote-count" id="vote-count" aria-live="polite">Sample votes: 24</p>
+      </div>
+      <button class="vote-button" id="vote-button" type="button">Try a local demo vote</button>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title">Example wallet history (demo)</h2>
+      <p class="history-note">These sample entries are for display only. They are not fetched from your wallet and do not represent real transactions.</p>
+      <div class="history-table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Activity</th><th scope="col">Network</th><th scope="col">Date</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Collectible received (sample)</td><td>Sepolia testnet</td><td>Dec 18, 2026</td><td>Example only</td></tr>
+            <tr><td>Community design vote (sample)</td><td>Local demo</td><td>Dec 12, 2026</td><td>Example only</td></tr>
+            <tr><td>Store purchase (sample)</td><td>Local demo</td><td>Dec 10, 2026</td><td>Example only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p class="note"><strong>Demo limitations:</strong> Wallet connection reads only the public account and network after you approve the request. It does not access funds, sign messages, or send transactions. The vote counter is local and temporary; no blockchain voting, token, payment, or governance contract is deployed.</p>
+    <p><a href="index.html" style="color:#c9f197">← Return to the comparison page</a></p>
+  </main>
+  <script>
+    const connectButton = document.getElementById("connect-wallet");
+    const walletStatus = document.getElementById("wallet-status");
+    const walletDetails = document.getElementById("wallet-details");
+    const knownNetworks = {
+      "0x1": "Ethereum Mainnet",
+      "0xaa36a7": "Sepolia Testnet",
+      "0x5": "Goerli Testnet"
+    };
+
+    function setWalletStatus(message, isError) {
+      walletStatus.textContent = message;
+      walletStatus.classList.toggle("error", isError);
+    }
+
+    async function refreshWallet(provider) {
+      const [accounts, chainId] = await Promise.all([
+        provider.request({ method: "eth_accounts" }),
+        provider.request({ method: "eth_chainId" })
+      ]);
+
+      if (!Array.isArray(accounts) || accounts.length === 0) {
+        walletDetails.hidden = true;
+        setWalletStatus("Wallet is not connected.", false);
+        return;
+      }
+
+      const account = accounts[0];
+      const shortAccount = `${account.slice(0, 6)}...${account.slice(-4)}`;
+      const network = knownNetworks[chainId] || `Unknown network (${chainId})`;
+      walletDetails.textContent = `Account: ${shortAccount} · Network: ${network}`;
+      walletDetails.title = account;
+      walletDetails.hidden = false;
+      setWalletStatus("Wallet connected. No transaction was sent.", false);
+    }
+
+    connectButton.addEventListener("click", async () => {
+      const provider = window.ethereum;
+      if (!provider || typeof provider.request !== "function") {
+        setWalletStatus("No browser wallet was found. Open this page on localhost and install a wallet such as MetaMask.", true);
+        walletDetails.hidden = true;
+        return;
+      }
+
+      connectButton.disabled = true;
+      setWalletStatus("Waiting for wallet approval…", false);
+      try {
+        const accounts = await provider.request({ method: "eth_requestAccounts" });
+        if (!Array.isArray(accounts) || accounts.length === 0) {
+          setWalletStatus("The wallet did not provide an account.", true);
+          return;
+        }
+        await refreshWallet(provider);
+      } catch (error) {
+        const message = error && error.code === 4001
+          ? "Wallet connection was rejected."
+          : `Could not connect wallet: ${error instanceof Error ? error.message : String(error)}`;
+        setWalletStatus(message, true);
+      } finally {
+        connectButton.disabled = false;
+      }
+    });
+
+    if (window.ethereum && typeof window.ethereum.on === "function") {
+      window.ethereum.on("accountsChanged", () => {
+        refreshWallet(window.ethereum).catch((error) => {
+          setWalletStatus(`Could not refresh wallet account: ${error instanceof Error ? error.message : String(error)}`, true);
+        });
+      });
+      window.ethereum.on("chainChanged", () => {
+        refreshWallet(window.ethereum).catch((error) => {
+          setWalletStatus(`Could not refresh wallet network: ${error instanceof Error ? error.message : String(error)}`, true);
+        });
+      });
+      window.ethereum.on("disconnect", () => {
+        walletDetails.hidden = true;
+        setWalletStatus("Wallet disconnected.", false);
+      });
+    }
+
+    let votes = 24;
+    const voteButton = document.getElementById("vote-button");
+    voteButton.addEventListener("click", () => {
+      votes += 1;
+      document.getElementById("vote-count").textContent = `Sample votes: ${votes}`;
+      voteButton.textContent = "Demo vote counted";
+      voteButton.disabled = true;
+    });
+  </script>
+</body>
+</html>

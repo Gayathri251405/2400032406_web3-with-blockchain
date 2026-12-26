@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thread Theory — Web 2.0</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #28251f; background: #fffaf3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 20px max(6%, calc((100% - 1100px) / 2)); background: #fff; border-bottom: 1px solid #eadfd2; }
+    .brand { color: #28251f; font-size: 20px; font-weight: 800; letter-spacing: .1em; text-decoration: none; }
+    .era { color: #9d573b; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+    nav { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 14px; }
+    nav a { color: #51463e; font-size: 13px; }
+    main { max-width: 1100px; margin: auto; padding: 35px 24px 60px; }
+    .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+    h1 { margin: 8px 0; font: 500 clamp(36px, 6vw, 62px)/1.05 Georgia, serif; }
+    .intro p { max-width: 520px; color: #6b6259; line-height: 1.7; }
+    .cart { display: inline-block; padding: 10px 15px; border-radius: 5px; background: #a34027; color: white; font-weight: 700; text-decoration: none; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 26px 0 44px; }
+    .product { overflow: hidden; border: 1px solid #eadfd2; border-radius: 9px; background: white; }
+    .product img { display: block; width: 100%; height: 250px; object-fit: cover; }
+    .product-info { padding: 15px; }
+    .product-info h2 { margin: 0 0 6px; font-size: 17px; }
+    .product-info p { color: #71685f; font-size: 13px; }
+    .product-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    button { cursor: pointer; font: inherit; }
+    .add, .review-form button { padding: 9px 12px; border: 0; border-radius: 4px; background: #a34027; color: white; }
+    .like { padding: 8px; border: 1px solid #eadfd2; border-radius: 4px; background: white; }
+    .bag-section { margin: 0 0 44px; padding: 22px; border: 1px solid #eadfd2; border-radius: 9px; background: white; }
+    .bag-section h2 { margin: 0 0 14px; font: 500 28px Georgia, serif; }
+    .bag-list { margin: 0; padding: 0; list-style: none; }
+    .bag-item { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #eadfd2; font-size: 14px; }
+    .remove { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #a34027; border-radius: 4px; background: white; color: #8b351f; }
+    .bag-total { margin: 14px 0 0; font-weight: 700; text-align: right; }
+    .reviews { padding: 22px; border-radius: 9px; background: #f2eade; }
+    .reviews h2 { margin-top: 0; font: 500 28px Georgia, serif; }
+    .review-list { padding-left: 20px; }
+    .review-list li { margin: 10px 0; }
+    .review-form { display: flex; flex-wrap: wrap; gap: 9px; }
+    .review-form input { flex: 1 1 250px; min-height: 40px; padding: 8px; border: 1px solid #c9bbaa; border-radius: 4px; font: inherit; }
+    .demo-note { color: #655c53; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 700px) { .products { grid-template-columns: 1fr; } .product img { height: 300px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="era">INTERACTIVE FASHION STORE · WEB 2.0</div>
+    <a class="brand" href="index.html">THREAD THEORY</a>
+    <nav aria-label="Web era pages">
+      <a href="web1.html">Web 1.0</a><a href="web2.html" aria-current="page">Web 2.0</a>
+      <a href="web3.html">Web 3.0</a><a href="index.html">Compare all</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="era">SHOP · SHARE · JOIN THE CONVERSATION</p>
+        <h1>Find your everyday favourite.</h1>
+        <p>Browse the same Thread Theory collection, add items to your demo bag, like a style, or leave a review. Web 2.0 lets visitors contribute as well as read.</p>
+      </div>
+      <a class="cart" id="cart" href="#bag" aria-live="polite">Bag: 0 items</a>
+    </section>
+    <section class="products" aria-label="Clothing products">
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Brown leather jacket">
+        <div class="product-info"><h2>Everyday leather jacket</h2><p>Recycled leather · $128</p><div class="product-controls"><button class="add" type="button">Add to bag</button><button class="like" type="button" aria-pressed="false">♡ Like <span>0</span></button></div></div>
+      </article>
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Blue denim jeans">
+        <div class="product-info"><h2>Relaxed straight jean</h2><p>Responsibly sourced denim · $84</p><div class="product-controls"><button class="add" type="button">Add to bag</button><button class="like" type="button" aria-pressed="false">♡ Like <span>0</span></button></div></div>
+      </article>
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="White cotton T-shirt">
+        <div class="product-info"><h2>Heavyweight cotton tee</h2><p>Organic cotton · $38</p><div class="product-controls"><button class="add" type="button">Add to bag</button><button class="like" type="button" aria-pressed="false">♡ Like <span>0</span></button></div></div>
+      </article>
+    </section>
+    <section class="bag-section" id="bag" aria-labelledby="bag-title">
+      <h2 id="bag-title">Your bag</h2>
+      <ul class="bag-list" id="bag-list" aria-live="polite">
+        <li>Your bag is empty.</li>
+      </ul>
+      <p class="bag-total" id="bag-total">Total: $0</p>
+    </section>
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Customer reviews</h2>
+      <ul class="review-list" id="review-list">
+        <li>“The cotton tee is soft and easy to wear.” — Jamie</li>
+        <li>“Great fit on the jeans. I wear them every week.” — Alex</li>
+      </ul>
+      <form class="review-form" id="review-form">
+        <label for="review-input" class="demo-note">Add your review:</label>
+        <input id="review-input" name="review" maxlength="180" required placeholder="What do you think of the collection?">
+        <button type="submit">Post review</button>
+      </form>
+      <p class="demo-note">Demo only: bag counts, likes, and reviews live in this page while it is open. A real Web 2.0 store needs a back end to save and moderate customer data.</p>
+    </section>
+    <p><a href="web3.html">Next: explore the Web 3.0 concept →</a></p>
+  </main>
+  <script>
+    const bagItems = new Map();
+    const bagList = document.getElementById("bag-list");
+    const bagTotal = document.getElementById("bag-total");
+    const cart = document.getElementById("cart");
+
+    function renderBag() {
+      const itemCount = Array.from(bagItems.values()).reduce((count, item) => count + item.quantity, 0);
+      cart.textContent = `Bag: ${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+      bagList.replaceChildren();
+
+      if (bagItems.size === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = "Your bag is empty.";
+        bagList.append(emptyMessage);
+      }
+
+      let total = 0;
+      bagItems.forEach((item, name) => {
+        total += item.price * item.quantity;
+        const row = document.createElement("li");
+        row.className = "bag-item";
+        const description = document.createElement("span");
+        description.textContent = `${name} — Qty: ${item.quantity} · $${item.price} each`;
+        const removeButton = document.createElement("button");
+        removeButton.className = "remove";
+        removeButton.type = "button";
+        removeButton.textContent = "Remove one";
+        removeButton.setAttribute("aria-label", `Remove one ${name} from bag`);
+        removeButton.addEventListener("click", () => {
+          if (item.quantity === 1) bagItems.delete(name);
+          else item.quantity -= 1;
+          renderBag();
+        });
+        row.append(description, removeButton);
+        bagList.append(row);
+      });
+
+      bagTotal.textContent = `Total: $${total}`;
+    }
+
+    document.querySelectorAll(".add").forEach((button) => {
+      button.addEventListener("click", () => {
+        const product = button.closest(".product");
+        const name = product.querySelector("h2").textContent;
+        const price = Number(product.querySelector(".product-info p").textContent.match(/\$(\d+)/)[1]);
+        const item = bagItems.get(name);
+        if (item) item.quantity += 1;
+        else bagItems.set(name, { price, quantity: 1 });
+        renderBag();
+      });
+    });
+    document.querySelectorAll(".like").forEach((button) => {
+      button.addEventListener("click", () => {
+        const liked = button.getAttribute("aria-pressed") === "true";
+        button.setAttribute("aria-pressed", String(!liked));
+        button.querySelector("span").textContent = liked ? "0" : "1";
+        button.firstChild.textContent = liked ? "♡ Like " : "♥ Liked ";
+      });
+    });
+    document.getElementById("review-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("review-input");
+      const review = document.createElement("li");
+      review.textContent = `“${input.value.trim()}” — You`;
+      document.getElementById("review-list").append(review);
+      input.value = "";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
