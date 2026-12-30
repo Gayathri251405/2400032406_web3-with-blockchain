@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore network topologies and simulate a node failure.">
+    <title>Network Topology Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Network Topology Simulator</h1>
+        <p class="subtitle">Compare centralized, decentralized and distributed networks by simulating a node failure.</p>
+      </header>
+
+      <section class="panel controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Choose a network</h2>
+        <div class="topology-buttons" role="group" aria-label="Network architecture">
+          <button class="topology-button" type="button" data-topology="centralized" aria-pressed="true">Centralized</button>
+          <button class="topology-button" type="button" data-topology="decentralized" aria-pressed="false">Decentralized</button>
+          <button class="topology-button" type="button" data-topology="distributed" aria-pressed="false">Distributed</button>
+        </div>
+        <div class="failure-controls">
+          <label for="failed-node">Node to fail</label>
+          <select id="failed-node" name="failed-node"></select>
+          <button id="simulate-button" class="simulate-button" type="button">Simulate failure</button>
+        </div>
+        <p class="hint">The default failure is the server, first hub or first mesh node, respectively.</p>
+      </section>
+
+      <section class="panel diagram-panel" aria-labelledby="diagram-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="diagram-title">Centralized network</h2>
+            <p id="topology-description"></p>
+          </div>
+          <div class="legend" aria-label="Diagram legend">
+            <span><i class="legend-node legend-live"></i>Live node</span>
+            <span><i class="legend-node legend-failed"></i>Failed node</span>
+          </div>
+        </div>
+        <div id="network-area" class="network-area">
+          <p class="empty-state">Select a node and simulate its failure to see the result.</p>
+        </div>
+      </section>
+
+      <section id="results" class="panel results" aria-labelledby="results-title" aria-live="polite">
+        <h2 id="results-title">Simulation result</h2>
+        <p id="result-message">Select a node and run the simulation.</p>
+        <div class="result-metric">
+          <strong id="connected-count">—</strong>
+          <span>nodes in the largest connected group</span>
+        </div>
+        <p id="result-detail" class="result-detail">There are 20 nodes in this model.</p>
+      </section>
+
+      <section class="panel hash-panel" aria-labelledby="hash-title">
+        <h2 id="hash-title">Data hash change demo</h2>
+        <p class="hash-intro">Save a baseline SHA-256 hash, edit the data, then compare it to see whether the content changed.</p>
+        <label for="data-input">Data to hash</label>
+        <textarea id="data-input" rows="3">Experiment 2: network topology</textarea>
+        <div class="hash-actions">
+          <button id="save-hash-button" class="topology-button" type="button">Save baseline hash</button>
+          <button id="check-hash-button" class="simulate-button" type="button">Compare current data</button>
+        </div>
+        <p id="hash-status" class="hash-status" aria-live="polite">Save a baseline hash to begin.</p>
+        <dl class="hash-values">
+          <div>
+            <dt>Baseline hash</dt>
+            <dd><code id="baseline-hash">Not saved</code></dd>
+          </div>
+          <div>
+            <dt>Current hash</dt>
+            <dd><code id="current-hash">Not calculated</code></dd>
+          </div>
+        </dl>
+        <p class="hash-note">This demonstrates generic SHA-256 content comparison. It is not Ethereum's Keccak-256 and does not modify the network simulation.</p>
+      </section>
+
+      <footer class="page-footer">
+        <p>This is a graph-based teaching model. It does not send real network traffic.</p>
+      </footer>
+    </main>
+  </body>
+</html>
